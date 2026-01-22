@@ -1,0 +1,5 @@
+{
+  "name": "lyrics21012026",
+  "description": "Upload a song, let Gemini analyze the lyrics and timestamps, and generate a downloadable lyric video.",
+  "requestFramePermissions": []
+}
