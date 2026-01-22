@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Image as ImageIcon, X, Save, Edit3, Trash2, StickyNote, Minimize2, Maximize2 } from 'lucide-react';
+import { Image as ImageIcon, Edit3, Trash2, StickyNote, Minimize2 } from 'lucide-react';
 
 interface NoteData {
   text: string;
@@ -8,6 +8,7 @@ interface NoteData {
 }
 
 const STORAGE_KEY = 'gemini_lyric_app_note_v1';
+const DEFAULT_INSTRUCTION = "Để sử dụng, vui lòng nhập Gemini API Key của riêng bạn (Miễn phí tại aistudio.google.com)";
 
 const NoteWidget: React.FC = () => {
   const [data, setData] = useState<NoteData>({
@@ -24,10 +25,18 @@ const NoteWidget: React.FC = () => {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
+        // Ensure instruction is present if text was empty or user cleared it
+        if (!parsed.text) {
+             parsed.text = DEFAULT_INSTRUCTION;
+        }
         setData(parsed);
       } catch (e) {
         console.error("Failed to parse saved note", e);
+        setData(prev => ({ ...prev, text: DEFAULT_INSTRUCTION }));
       }
+    } else {
+        // First time load
+        setData(prev => ({ ...prev, text: DEFAULT_INSTRUCTION }));
     }
   }, []);
 
@@ -78,7 +87,7 @@ const NoteWidget: React.FC = () => {
         <div className="bg-zinc-800 border border-zinc-700 rounded-t-xl p-3 flex items-center justify-between shadow-xl cursor-move select-none">
             <div className="flex items-center gap-2 text-zinc-300 font-semibold text-sm">
                 <StickyNote size={14} className="text-indigo-400" />
-                <span>My Notes</span>
+                <span>Instructions / Notes</span>
             </div>
             <div className="flex items-center gap-1">
                 <button 

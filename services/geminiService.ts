@@ -16,12 +16,12 @@ export const fileToGenerativePart = async (file: File): Promise<string> => {
   });
 };
 
-export const analyzeAudioLyrics = async (file: File): Promise<AnalysisResult> => {
-  if (!process.env.API_KEY) {
-    throw new Error("API Key is missing.");
+export const analyzeAudioLyrics = async (file: File, apiKey: string): Promise<AnalysisResult> => {
+  if (!apiKey) {
+    throw new Error("API Key is missing. Please provide a valid Gemini API Key.");
   }
 
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey });
   const base64Audio = await fileToGenerativePart(file);
 
   // Use Gemini 3 Flash for fast, multimodal analysis with large context window
